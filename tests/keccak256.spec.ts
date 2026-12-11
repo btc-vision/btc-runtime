@@ -305,12 +305,14 @@ describe('keccak256Concat', () => {
     });
 });
 
-describe('rot64Lo direct branch coverage', () => {
-    // Use a recognizable 64-bit value split into lo=0xDEADBEEF, hi=0xCAFEBABE.
-    // The full 64-bit word is 0xCAFEBABE_DEADBEEF in big-endian notation.
-    const lo: u32 = 0xdeadbeef;
-    const hi: u32 = 0xcafebabe;
+// Use a recognizable 64-bit value split into lo=0xDEADBEEF, hi=0xCAFEBABE.
+// The full 64-bit word is 0xCAFEBABE_DEADBEEF in big-endian notation.
+// Declared at module scope: AssemblyScript has no closures, so an `it` callback
+// cannot read a const declared inside its enclosing `describe` callback.
+const lo: u32 = 0xdeadbeef;
+const hi: u32 = 0xcafebabe;
 
+describe('rot64Lo direct branch coverage', () => {
     it('should return lo unchanged when n == 0', () => {
         expect(rot64Lo(lo, hi, 0)).toBe(lo);
     });
@@ -348,9 +350,6 @@ describe('rot64Lo direct branch coverage', () => {
 });
 
 describe('rot64Hi direct branch coverage', () => {
-    const lo: u32 = 0xdeadbeef;
-    const hi: u32 = 0xcafebabe;
-
     it('should return hi unchanged when n == 0', () => {
         expect(rot64Hi(lo, hi, 0)).toBe(hi);
     });
